@@ -1,0 +1,12 @@
+name = "BackelinOneto"
+version = "0.1.0"
+defaultTargets = ["BackelinOneto", "AuditAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BackelinOneto"
+
+[[lean_lib]]
+name = "AuditAxioms"
