@@ -149,7 +149,7 @@ def verify_direct_power_ideal_q(k: int, n: int, d: int) -> dict:
             denom *= factorial(a)
         psi.setdefault(g, []).append((mon, Fraction(fact_D // denom)))
 
-    max_m = k * d - 1
+    max_m = k * d
     mons_mh: dict[tuple[int, tuple[int, ...]], list[tuple[int, ...]]] = {}
     midx_mh: dict[tuple[int, tuple[int, ...]], dict[tuple[int, ...], int]] = {}
     I_basis_mh: dict[tuple[int, tuple[int, ...]], dict[int, dict[int, Fraction]]] = {}
@@ -211,12 +211,13 @@ def verify_direct_power_ideal_q(k: int, n: int, d: int) -> dict:
         j = m - D
         assert tot == hf_multicyclic_formula(k, n, d, j)
         assert tot == hf_fat_points_formula(k, n, d, j)
-    assert hf_vec[max_m] == 0
-    assert hf_vec[max_m - 1] == comb(n + k - 2, n) * comb(n + d - 2, n - 1)
+    assert hf_vec[k * d] == 0
+    assert hf_vec[k * d - 1] == 0
+    assert hf_vec[k * d - 2] == comb(n + k - 2, n) * comb(n + d - 2, n - 1)
 
     # Verify Theorem 3 directly from multiplication by x_0, ..., x_n on S/I over Q
     soc_vec: list[int] = []
-    for m in range(max_m):
+    for m in range(k * d - 1):
         tot_soc = 0
         for (mm, h), mlist in mons_mh.items():
             if mm != m:
@@ -278,7 +279,7 @@ def verify_direct_power_ideal_q(k: int, n: int, d: int) -> dict:
         "D": D,
         "top_deg": k * d - 2,
         "mu_maps_checked": mu_checked,
-        "hf": hf_vec[:-1],
+        "hf": hf_vec[: k * d - 1],
         "socle": soc_vec,
         "nonzero_soc_degs": nonzero_soc_degs,
         "t_max": t_max_socle(k, n, d),
